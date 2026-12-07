@@ -1,0 +1,23 @@
+
+name: First GitHub Actions Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Display Message
+        run: echo "Hello! GitHub Actions is working."
+
+      - name: Check HTML File
+        run: cat index.html
