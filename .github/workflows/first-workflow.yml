@@ -1,5 +1,5 @@
 
-name: First GitHub Actions Workflow
+name: Multiple Jobs Workflow
 
 on:
   push:
@@ -9,15 +9,31 @@ on:
   workflow_dispatch:
 
 jobs:
-  first-job:
+
+  build-job:
+    name: Build Job
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Display Message
-        run: echo "Hello! GitHub Actions is working."
+      - name: Build Message
+        run: echo "Build job is running successfully"
 
       - name: Check HTML File
         run: cat index.html
+
+  test-job:
+    name: Test Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Test Message
+        run: echo "Test job is running successfully"
+
+      - name: Test Completed
+        run: echo "Testing completed successfully"
