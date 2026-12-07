@@ -1,39 +1,36 @@
 
-name: Multiple Jobs Workflow
+name: My First GitHub Actions
 
 on:
   push:
-    branches:
-      - main
-
   workflow_dispatch:
 
 jobs:
 
-  build-job:
-    name: Build Job
+  job1:
+    name: First Job
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Build Message
-        run: echo "Build job is running successfully"
+      - name: Display First Job Message
+        run: echo "Hello! Job 1 is running"
 
-      - name: Check HTML File
+      - name: Check Project Files
+        run: ls -la
+
+  job2:
+    name: Second Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Second Job Message
+        run: echo "Hello! Job 2 is running"
+
+      - name: Display HTML File
         run: cat index.html
-
-  test-job:
-    name: Test Job
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
-
-      - name: Test Message
-        run: echo "Test job is running successfully"
-
-      - name: Test Completed
-        run: echo "Testing completed successfully"
