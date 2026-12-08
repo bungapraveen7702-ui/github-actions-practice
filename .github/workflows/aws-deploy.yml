@@ -14,29 +14,42 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Download GitHub repository
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
+      # Step 2: Configure SSH
       - name: Setup SSH
         env:
           EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_HOST: ${{ secrets.EC2_HOST }}
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
+
           printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/ec2_key
           chmod 600 ~/.ssh/ec2_key
 
+          ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      # Step 3: Deploy Website
       - name: Deploy Website
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
           EC2_USER: ${{ secrets.EC2_USER }}
         run: |
           scp -i ~/.ssh/ec2_key \
-            -o StrictHostKeyChecking=yes \
             index.html \
             "$EC2_USER@$EC2_HOST:/tmp/index.html"
 
           ssh -i ~/.ssh/ec2_key \
-            -o StrictHostKeyChecking=yes \
             "$EC2_USER@$EC2_HOST" \
-            "sudo cp /tmp/index.html /var/www/html/index.html"
+            "sudo apt-get update &&
+             sudo apt-get install -y nginx &&
+             sudo cp /tmp/index.html /var/www/html/index.html &&
+             sudo systemctl enable --now nginx"
+
+      # Step 4: Deployment confirmation
+      - name: Deployment Successful
+        run: echo "Website deployed successfully on AWS EC2!"
